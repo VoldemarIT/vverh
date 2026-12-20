@@ -25,8 +25,6 @@ body {
 }
 a { color: inherit; text-decoration: none; }
 
-/* ВАЖНО: для img height:auto — ок, для iframe — НЕЛЬЗЯ,
-   иначе перебивает атрибут height у <iframe> и карта сжимается */
 img { display: block; max-width: 100%; height: auto; }
 iframe { display: block; max-width: 100%; }
 
@@ -168,6 +166,8 @@ h1 {
 .card__icon { font-size: 30px; margin-bottom: 12px; }
 .card h3 { margin: 0 0 8px; font-size: 19px; }
 .card p { margin: 0; color: var(--muted); font-size: 15px; }
+.card__rating { color: #f5a623; font-size: 20px; letter-spacing: 2px; margin-bottom: 12px; line-height: 1; }
+.card__source { color: var(--muted); font-size: 13px; margin-top: 12px; margin-bottom: 0; }
 
 /* ============ ЦЕНЫ ============ */
 .price {
@@ -216,6 +216,9 @@ h1 {
   height: 400px;
   border: 0;
 }
+
+/* ============ ОТЗЫВЫ ============ */
+.reviews__more { text-align: center; margin-top: 28px; }
 
 /* ============ ФОРМА ============ */
 .form {
