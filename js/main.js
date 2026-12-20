@@ -1,0 +1,141 @@
+// ============ STICKY NAV ============
+const nav = document.getElementById('nav');
+if (nav) {
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) nav.classList.add('is-scrolled');
+    else nav.classList.remove('is-scrolled');
+  }, { passive: true });
+}
+
+// ============ ПАРАЛЛАКС НА HERO ============
+const heroMedia = document.querySelector('.hero__media .ph');
+if (heroMedia) {
+  window.addEventListener('scroll', () => {
+    if (window.innerWidth < 768) return;
+    const y = window.scrollY;
+    heroMedia.style.transform = `translateY(${y * 0.15}px) scale(1.05)`;
+  }, { passive: true });
+}
+
+// ============ ФОРМА ============
+const form = document.getElementById('booking-form');
+const msg  = document.getElementById('form-msg');
+const btn  = document.getElementById('submit-btn');
+
+form?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  msg.textContent = '';
+  msg.className = 'form__msg';
+
+  const fd = new FormData(form);
+  const name  = (fd.get('name') || '').toString().trim();
+  const phone = (fd.get('phone') || '').toString().trim();
+
+  if (name.length < 2) return showErr('Укажите имя');
+  if (phone.replace(/\D/g, '').length < 10) return showErr('Укажите корректный телефон');
+
+  btn.disabled = true;
+  const original = btn.textContent;
+  btn.textContent = 'Отправляем…';
+
+  try {
+    const res = await fetch(form.action || 'https://api.web3forms.com/submit', {
+      method: 'POST',
+      body: fd
+    });
+    const data = await res.json();
+
+    // Отладка — откройте F12 → Console, чтобы увидеть ответ Web3Forms
+    console.log('[Web3Forms] status:', res.status, 'response:', data);
+
+    if (data.success) {
+      form.reset();
+      showToast('Заявка отправлена! Перезвоним в течение 15 минут.');
+      msg.textContent = '';
+    } else {
+      // Показываем реальное сообщение от Web3Forms — так видно причину
+      console.error('[Web3Forms] error:', data.message);
+      showErr('Ошибка: ' + (data.message || 'Не удалось отправить. Позвоните нам напрямую.'));
+    }
+  } catch (err) {
+    console.error('[Web3Forms] network error:', err);
+    showErr('Ошибка сети. Позвоните нам напрямую.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = original;
+  }
+});
+
+function showErr(text) {
+  msg.textContent = text;
+  msg.className = 'form__msg err';
+}
+
+// ============ МАСКА ТЕЛЕФОНА ============
+const phoneInput = document.getElementById('phone');
+phoneInput?.addEventListener('input', () => {
+  let digits = phoneInput.value.replace(/\D/g, '').slice(0, 11);
+  if (digits.startsWith('8')) digits = '7' + digits.slice(1);
+  if (!digits.startsWith('7') && digits.length) digits = '7' + digits;
+  let out = '+7';
+  if (digits.length > 1) out += ' (' + digits.slice(1, 4);
+  if (digits.length >= 5) out += ') ' + digits.slice(4, 7);
+  if (digits.length >= 8) out += '-' + digits.slice(7, 9);
+  if (digits.length >= 10) out += '-' + digits.slice(9, 11);
+  phoneInput.value = out;
+});
+
+// ============ TOAST ============
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.style.display = 'block';
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => {
+    toast.style.display = 'none';
+  }, 4000);
+}
+
+// ============ COUNT-UP ============
+function animateCount(el) {
+  const target = parseFloat(el.dataset.count);
+  if (isNaN(target)) return;
+  const duration = 1500;
+  const start = performance.now();
+  const isFloat = !Number.isInteger(target);
+
+  const step = (now) => {
+    const p = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const value = target * eased;
+    el.textContent = isFloat
+      ? value.toFixed(1).replace('.', ',')
+      : Math.floor(value).toLocaleString('ru-RU');
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+const countObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCount(e.target);
+      countObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
+
+// ============ STAGGER ============
+const staggerObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      staggerObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.stagger').forEach(el => staggerObserver.observe(el));
