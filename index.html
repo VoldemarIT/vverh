@@ -186,8 +186,7 @@
       <p>Оставьте заявку — перезвоним в течение 15 минут и подберём удобное время. Пробное занятие — 500 ₽.</p>
       <div class="contacts">
         <a href="tel:+79227194455" class="contact">📞 +7 (922) 719-44-55</a>
-        <a href="https://wa.me/79227194455" class="contact" target="_blank" rel="noopener">💬 WhatsApp</a>
-        <a href="https://t.me/vverh_fitness" class="contact" target="_blank" rel="noopener">✈️ Telegram</a>
+        <a href="https://vk.ru/clubvverh74" class="contact" target="_blank" rel="noopener">🟦 ВКонтакте</a>
         <a href="https://2gis.ru/chelyabinsk/firm/70000001109570054" class="contact" target="_blank" rel="noopener">🗺️ Мы на 2ГИС</a>
         <span class="contact contact--muted">📍 ул. Сергея Герасимова, 21, 3 этаж, Челябинск (Чурилово)</span>
         <span class="contact contact--muted">🕐 Пн–Сб 09:00–22:00</span>
@@ -245,29 +244,57 @@
 </section>
 
 <!-- REVIEWS -->
-<section class="section section--alt" id="reviews">
+<section class="section section--reviews" id="reviews">
   <div class="container">
     <h2 class="section__title">Отзывы</h2>
     <p class="section__sub">Реальные отзывы с 2ГИС. Рейтинг 5,0 на основе 13 оценок.</p>
-    <div class="grid grid--3">
-      <div class="card">
-        <div class="card__rating">★★★★★</div>
-        <p>«Отлично, что у нас в Чурилово есть такое замечательное место! Тренировки всегда проходят на ура, здесь царит дружелюбная атмосфера, профессиональные тренеры и отличные условия для занятий».</p>
-        <p class="card__source"><strong>Оксана</strong> · 2ГИС</p>
+
+    <div class="reviews-carousel">
+      <button class="reviews-btn reviews-btn--prev" id="reviews-prev" aria-label="Предыдущий отзыв">←</button>
+
+      <div class="reviews-track" id="reviews-track">
+        <article class="review-card">
+          <div class="review-card__rating" aria-label="Оценка 5 из 5">★★★★★</div>
+          <p class="review-card__text">«Отлично, что у нас в Чурилово есть такое замечательное место! Тренировки всегда проходят на ура, здесь царит дружелюбная атмосфера, профессиональные тренеры и отличные условия для занятий».</p>
+          <p class="review-card__source"><strong>Оксана</strong> · 2ГИС</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-card__rating" aria-label="Оценка 5 из 5">★★★★★</div>
+          <p class="review-card__text">«Отличная студия для тех, кто хочет привести себя в форму без скуки! Джампинг дэнс оказался гораздо интереснее обычного кардио. Занятие пролетает незаметно, а мышцы потом приятно ноют».</p>
+          <p class="review-card__source"><strong>Дарья Задорина</strong> · 2ГИС</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-card__rating" aria-label="Оценка 5 из 5">★★★★★</div>
+          <p class="review-card__text">«Лучший тренер, тренировки заряжают на всю неделю! Кг тают, в настроение и драйв в +. Я нашла то, что искала!»</p>
+          <p class="review-card__source"><strong>Наталья Андреева</strong> · 2ГИС</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-card__rating" aria-label="Оценка 5 из 5">★★★★★</div>
+          <p class="review-card__text">«Лучшее место лично для меня, обожаю наши тренировки и тренера Анну».</p>
+          <p class="review-card__source"><strong>Софья К.</strong> · 2ГИС</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-card__rating" aria-label="Оценка 5 из 5">★★★★★</div>
+          <p class="review-card__text">«Очень рада, что открылась студия. Посещаю с удовольствием, тренер Анна позитивная, энергичная, очень располагает к себе. В студии царит дружелюбная атмосфера. Удобно, что можно как приобрести абонемент, так и оплатить разово занятие».</p>
+          <p class="review-card__source"><strong>Дарья</strong> · 2ГИС</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-card__rating" aria-label="Оценка 5 из 5">★★★★★</div>
+          <p class="review-card__text">«Уютная студия, заниматься комфортно и интересно. Тренер Анна зажигалка, к ней хочется возвращаться. Нагрузка на тренировках достаточная, всегда есть к чему стремиться».</p>
+          <p class="review-card__source"><strong>Анна Чугунова</strong> · 2ГИС</p>
+        </article>
       </div>
-      <div class="card">
-        <div class="card__rating">★★★★★</div>
-        <p>«Отличная студия для тех, кто хочет привести себя в форму без скуки! Джампинг дэнс оказался гораздо интереснее обычного кардио. Занятие пролетает незаметно, а мышцы потом приятно ноют».</p>
-        <p class="card__source"><strong>Дарья Задорина</strong> · 2ГИС</p>
-      </div>
-      <div class="card">
-        <div class="card__rating">★★★★★</div>
-        <p>«Лучший тренер, тренировки заряжают на всю неделю! Кг тают, в настроение и драйв в +. Я нашла то, что искала!»</p>
-        <p class="card__source"><strong>Наталья Андреева</strong> · 2ГИС</p>
-      </div>
+
+      <button class="reviews-btn reviews-btn--next" id="reviews-next" aria-label="Следующий отзыв">→</button>
     </div>
+
     <p class="reviews__more">
-      <a href="https://2gis.ru/chelyabinsk/firm/70000001109570054/tab/reviews" target="_blank" rel="noopener" class="btn btn--ghost">Все отзывы на 2ГИС →</a>
+      <a href="https://2gis.ru/chelyabinsk/firm/70000001109570054/tab/reviews" target="_blank" rel="noopener" class="btn btn--ghost btn--ghost-light">Все отзывы на 2ГИС →</a>
     </p>
   </div>
 </section>
@@ -287,8 +314,6 @@
       <h4>Мы в сети</h4>
       <p>
         <a href="https://vk.ru/clubvverh74" target="_blank" rel="noopener">VK</a> ·
-        <a href="https://t.me/vverh_fitness" target="_blank" rel="noopener">Telegram</a> ·
-        <a href="https://wa.me/79227194455" target="_blank" rel="noopener">WhatsApp</a> ·
         <a href="https://2gis.ru/chelyabinsk/firm/70000001109570054" target="_blank" rel="noopener">2ГИС</a>
       </p>
     </div>

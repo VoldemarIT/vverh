@@ -53,7 +53,6 @@ form?.addEventListener('submit', async (e) => {
       showToast('Заявка отправлена! Перезвоним в течение 15 минут.');
       msg.textContent = '';
     } else {
-      // Показываем реальное сообщение от Web3Forms — так видно причину
       console.error('[Web3Forms] error:', data.message);
       showErr('Ошибка: ' + (data.message || 'Не удалось отправить. Позвоните нам напрямую.'));
     }
@@ -95,6 +94,36 @@ function showToast(message) {
   toast._timer = setTimeout(() => {
     toast.style.display = 'none';
   }, 4000);
+}
+
+// ============ КАРУСЕЛЬ ОТЗЫВОВ ============
+const track = document.getElementById('reviews-track');
+const prevBtn = document.getElementById('reviews-prev');
+const nextBtn = document.getElementById('reviews-next');
+
+if (track && prevBtn && nextBtn) {
+  const scrollStep = () => {
+    const card = track.querySelector('.review-card');
+    const gap = 22;
+    return card ? card.offsetWidth + gap : 320;
+  };
+
+  prevBtn.addEventListener('click', () => {
+    track.scrollBy({ left: -scrollStep(), behavior: 'smooth' });
+  });
+  nextBtn.addEventListener('click', () => {
+    track.scrollBy({ left: scrollStep(), behavior: 'smooth' });
+  });
+
+  const updateButtons = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    prevBtn.disabled = track.scrollLeft <= 4;
+    nextBtn.disabled = track.scrollLeft >= max - 4;
+  };
+
+  track.addEventListener('scroll', updateButtons, { passive: true });
+  window.addEventListener('resize', updateButtons);
+  updateButtons();
 }
 
 // ============ COUNT-UP ============
