@@ -413,3 +413,124 @@ h1 {
   .stats { grid-template-columns: 1fr 1fr; gap: 16px; }
   .map iframe { height: 300px; }
 }
+/* ============ ТРЕНЕРЫ ============ */
+.trainer-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+.trainer-card:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+.trainer-card__photo {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--card);
+}
+.trainer-card__name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+.trainer-card__role {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.trainer-card__tags {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.trainer-card__tags li {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+.trainer-card__text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  flex: 1;
+}
+.trainer-card .btn {
+  margin-top: auto;
+}
+
+/* ============ ГАЛЕРЕЯ ============ */
+.gallery {
+  display: grid;
+  gap: 16px;
+}
+/* Автоопределение: если фото <= 4 — сетка, если больше — карусель */
+.gallery--static {
+  grid-template-columns: repeat(2, 1fr);
+}
+.gallery--carousel {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.gallery--carousel::-webkit-scrollbar { display: none; }
+.gallery--carousel .gallery__item {
+  flex: 0 0 calc((100% - 32px) / 3);
+  scroll-snap-align: start;
+}
+.gallery__item {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--card);
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9aa3af;
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px dashed #cfd4dc;
+}
+.gallery__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 960px) {
+  .gallery--carousel .gallery__item {
+    flex: 0 0 calc((100% - 16px) / 2);
+  }
+}
+@media (max-width: 720px) {
+  .gallery--static {
+    grid-template-columns: 1fr;
+  }
+  .gallery--carousel .gallery__item {
+    flex: 0 0 100%;
+    min-height: 200px;
+  }
+  .trainer-card {
+    padding: 20px;
+  }
+}
