@@ -33,6 +33,7 @@ form?.addEventListener('submit', async (e) => {
 
   if (name.length < 2) return showErr('Укажите имя');
   if (phone.replace(/\D/g, '').length < 10) return showErr('Укажите корректный телефон');
+  if (!fd.get('consent')) return showErr('Нужно согласие на обработку данных');
 
   btn.disabled = true;
   const original = btn.textContent;
