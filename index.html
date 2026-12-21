@@ -26,6 +26,7 @@
     <a href="#" class="logo">Вверх</a>
     <nav class="nav__links">
       <a href="#services">Услуги</a>
+      <a href="#trainers">Тренеры</a>
       <a href="#gallery">Фото</a>
       <a href="#reviews">Отзывы</a>
       <a href="#booking">Записаться</a>
@@ -50,7 +51,7 @@
       </div>
       <ul class="hero__bullets">
         <li>✓ Свободные веса и батуты для джампинга</li>
-        <li>✓ Тренер Анна</li>
+        <li>✓ Тренеры Анна, Елена и Виктория</li>
         <li>✓ Удобный график: Пн–Сб 09:00–22:00</li>
         <li>✓ Разовые посещения без абонемента</li>
       </ul>
@@ -96,8 +97,8 @@
       </div>
       <div class="card">
         <div class="card__icon">🏆</div>
-        <h3>Тренер Анна</h3>
-        <p>Опытный тренер по батутам и силовым тренировкам. По отзывам клиентов — лучшая.</p>
+        <h3>Опытные тренеры</h3>
+        <p>Анна, Елена и Виктория — сертифицированные специалисты. Помогают новичкам и опытным.</p>
       </div>
       <div class="card">
         <div class="card__icon">🗓</div>
@@ -179,29 +180,65 @@
   </div>
 </section>
 
-<!-- TRAINER -->
+<!-- TRAINERS -->
 <section class="section" id="trainers">
   <div class="container">
-    <article class="trainer-feature">
-      <div class="trainer-feature__photo">
-        <div class="ph" style="width:100%;aspect-ratio:1/1;">ФОТО АННЫ</div>
-      </div>
-      <div class="trainer-feature__body">
-        <span class="eyebrow">Тренер клуба</span>
-        <h2 class="trainer-feature__name">Анна</h2>
-        <p class="trainer-feature__role">Опытный тренер по батутам и силовым тренировкам</p>
-        <p class="trainer-feature__text">Ведёт джампинг и силовые программы, помогает новичкам освоиться и работает с любым уровнем подготовки. По отзывам клиентов — лучший тренер клуба «Вверх».</p>
-        <ul class="trainer-feature__tags">
-          <li>Джампинг / батуты</li>
-          <li>Свободные веса</li>
+    <h2 class="section__title">Тренеры</h2>
+    <p class="section__sub">Анна, Елена и Виктория — помогают новичкам и опытным, ведут групповые программы и джампинг.</p>
+    <div class="grid grid--3">
+      <article class="trainer-card">
+        <div class="trainer-card__photo">
+          <div class="trainer-card__photo">
+            <img src="img/trainer-anna.jpg" alt="Анна Бубневич — тренер фитнес-клуба «Вверх»" loading="lazy">
+          </div>
+        </div>
+        <h3 class="trainer-card__name">Анна Бубневич</h3>
+        <p class="trainer-card__role">Владелец клуба · тренер JumpDance</p>
+        <ul class="trainer-card__tags">
+          <li>JumpDance</li>
+          <li>Групповые</li>
           <li>Новички</li>
-          <li>Любой уровень</li>
         </ul>
-        <a href="#booking" class="btn">Записаться к Анне</a>
-      </div>
-    </article>
+        <p class="trainer-card__text">По отзывам клиентов — лучший тренер. Заряжает энергией, помогает новичкам освоиться.</p>
+        <a href="#booking" class="btn btn--sm btn--block">Записаться к Анне</a>
+      </article>
+
+      <article class="trainer-card">
+        <div class="trainer-card__photo">
+          <div class="trainer-card__photo">
+            <img src="img/trainer-elena.jpg" alt="Анна Бубневич — тренер фитнес-клуба «Вверх»" loading="lazy">
+          </div>
+        </div>
+        <h3 class="trainer-card__name">Елена Тарасова</h3>
+        <p class="trainer-card__role">Тренер JumpDance</p>
+        <ul class="trainer-card__tags">
+          <li>JumpDance</li>
+          <li>Групповые</li>
+        </ul>
+        <p class="trainer-card__text">Ведёт групповые программы JumpDance. Помогает освоить технику и найти свой ритм.</p>
+        <a href="#booking" class="btn btn--sm btn--block">Записаться к Елене</a>
+      </article>
+
+      <article class="trainer-card">
+        <div class="trainer-card__photo">
+          <div class="trainer-card__photo">
+            <img src="img/trainer-viktoria.jpg" alt="Анна Бубневич — тренер фитнес-клуба «Вверх»" loading="lazy">
+          </div>
+        </div>
+        <h3 class="trainer-card__name">Виктория Ануфриева</h3>
+        <p class="trainer-card__role">Тренер JumpDance · детский фитнес</p>
+        <ul class="trainer-card__tags">
+          <li>Детский фитнес</li>
+          <li>JumpDance</li>
+        </ul>
+        <p class="trainer-card__text">Ведёт детские занятия JumpDance. Делает тренировки весёлыми и безопасными для детей.</p>
+        <a href="#booking" class="btn btn--sm btn--block">Записаться к Виктории</a>
+      </article>
+    </div>
   </div>
 </section>
+
+<!-- GALLERY -->
 <section class="section section--alt" id="gallery">
   <div class="container">
     <h2 class="section__title">Фото зала</h2>
@@ -272,7 +309,7 @@
         <textarea name="comment" rows="3" placeholder="Удобное время, вопросы"></textarea>
       </label>
 
-                  <label class="form__check">
+      <label class="form__check">
         <span>Согласен с <a href="privacy.html" target="_blank">политикой обработки персональных данных</a></span>
         <input type="checkbox" name="consent" required>
       </label>
@@ -293,7 +330,7 @@
     <div class="reviews-carousel">
       <button class="reviews-btn reviews-btn--prev" id="reviews-prev" aria-label="Предыдущий отзыв">←</button>
 
-      <div class="reviews-ck" id="reviews-track">
+      <div class="reviews-track" id="reviews-track">
         <article class="review-card">
           <div class="review-card__rating" aria-label="Оценка 5 из 5">★★★★★</div>
           <p class="review-card__text">«Отлично, что у нас в Чурилово есть такое замечательное место! Тренировки всегда проходят на ура, здесь царит дружелюбная атмосфера, профессиональные тренеры и отличные условия для занятий».</p>
@@ -355,13 +392,14 @@
       <h4>Мы в сети</h4>
       <p>
         <a href="https://vk.ru/clubvverh74" target="_blank" rel="noopener">VK</a> ·
-        <a href="https://2gis.ru/chelyabinsk/firm/70000001109570054" target="_blank" rel="noopener">2ГИС</a>
+        <a href="https://2gis.ru/chelyabinsk/firm/70000001109570054" target="_blank" rel="noopener">2ГИС</a> ·
+        <a href="privacy.html">Политика ПД</a>
       </p>
     </div>
   </div>
   <div class="container footer__bottom">
     <span>© 2026 Фитнес-клуб «Вверх». Все права защищены.</span>
-    <span>Самозанятая Анна Игоревна Бубневич.</span>
+    <span>Самозанятая Бубневич Анна Игоревна · ИНН 741104040082</span>
   </div>
 </footer>
 
