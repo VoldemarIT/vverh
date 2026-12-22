@@ -27,7 +27,7 @@
     <nav class="nav__links">
       <a href="#services">Услуги</a>
       <a href="#trainers">Тренеры</a>
-      <a href="#gallery">Фото</a>
+      <a href="#gallery">Видео</a>
       <a href="#reviews">Отзывы</a>
       <a href="#booking">Записаться</a>
     </nav>
@@ -57,7 +57,9 @@
       </ul>
     </div>
     <div class="hero__media">
-      <div class="ph ph--hero">ФОТО ЗАЛА</div>
+      <div class="ph ph--hero">
+        <img src="img/hero.jpg" alt="Зал фитнес-клуба «Вверх»" loading="eager">
+      </div>
     </div>
   </div>
 </section>
@@ -188,9 +190,7 @@
     <div class="grid grid--3">
       <article class="trainer-card">
         <div class="trainer-card__photo">
-          <div class="trainer-card__photo">
-            <img src="img/trainer-anna.jpg" alt="Анна Бубневич — тренер фитнес-клуба «Вверх»" loading="lazy">
-          </div>
+          <img src="img/trainer-anna.jpg" alt="Анна Бубневич — тренер фитнес-клуба «Вверх»" loading="lazy">
         </div>
         <h3 class="trainer-card__name">Анна Бубневич</h3>
         <p class="trainer-card__role">Владелец клуба · тренер JumpDance</p>
@@ -205,9 +205,7 @@
 
       <article class="trainer-card">
         <div class="trainer-card__photo">
-          <div class="trainer-card__photo">
-            <img src="img/trainer-elena.jpg" alt="Анна Бубневич — тренер фитнес-клуба «Вверх»" loading="lazy">
-          </div>
+          <img src="img/trainer-elena.jpg" alt="Елена Тарасова — тренер фитнес-клуба «Вверх»" loading="lazy">
         </div>
         <h3 class="trainer-card__name">Елена Тарасова</h3>
         <p class="trainer-card__role">Тренер JumpDance</p>
@@ -221,9 +219,7 @@
 
       <article class="trainer-card">
         <div class="trainer-card__photo">
-          <div class="trainer-card__photo">
-            <img src="img/trainer-viktoria.jpg" alt="Анна Бубневич — тренер фитнес-клуба «Вверх»" loading="lazy">
-          </div>
+          <img src="img/trainer-viktoria.jpg" alt="Виктория Ануфриева — тренер фитнес-клуба «Вверх»" loading="lazy">
         </div>
         <h3 class="trainer-card__name">Виктория Ануфриева</h3>
         <p class="trainer-card__role">Тренер JumpDance · детский фитнес</p>
@@ -241,12 +237,24 @@
 <!-- GALLERY -->
 <section class="section section--alt" id="gallery">
   <div class="container">
-    <h2 class="section__title">Фото зала</h2>
-    <p class="section__sub">Зал, батуты, свободные веса.</p>
-    <div class="gallery" id="gallery-grid">
-      <div class="ph gallery__item">ФОТО ЗАЛА</div>
-      <div class="ph gallery__item">БАТУТЫ</div>
-      <div class="ph gallery__item">СВОБОДНЫЕ ВЕСА</div>
+    <h2 class="section__title">Видео</h2>
+    <p class="section__sub">Занятия на батутах, танцы, силовые тренировки.</p>
+    <div class="gallery gallery--carousel" id="gallery-grid">
+      <div class="gallery__item">
+        <video muted loop playsinline preload="metadata" poster="img/batut-1-poster.jpg">
+          <source src="img/batut-1.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="gallery__item">
+        <video muted loop playsinline preload="metadata" poster="img/dance-1-poster.jpg">
+          <source src="img/dance-1.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="gallery__item">
+        <video muted loop playsinline preload="metadata" poster="img/weights-1-poster.jpg">
+          <source src="img/weights-1.mp4" type="video/mp4">
+        </video>
+      </div>
     </div>
   </div>
 </section>

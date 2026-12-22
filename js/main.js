@@ -46,7 +46,6 @@ form?.addEventListener('submit', async (e) => {
     });
     const data = await res.json();
 
-    // Отладка — откройте F12 → Console, чтобы увидеть ответ Web3Forms
     console.log('[Web3Forms] status:', res.status, 'response:', data);
 
     if (data.success) {
@@ -169,3 +168,20 @@ const staggerObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.1 });
 
 document.querySelectorAll('.stagger').forEach(el => staggerObserver.observe(el));
+
+// ============ ВИДЕО В ГАЛЕРЕЕ: play только в зоне видимости ============
+const galleryVideos = document.querySelectorAll('.gallery video');
+if (galleryVideos.length) {
+  const videoObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const v = entry.target;
+      if (entry.isIntersecting) {
+        v.play().catch(() => {});
+      } else {
+        v.pause();
+      }
+    });
+  }, { threshold: 0.5 });
+
+  galleryVideos.forEach(v => videoObserver.observe(v));
+}
