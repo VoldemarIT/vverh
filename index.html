@@ -239,22 +239,26 @@
   <div class="container">
     <h2 class="section__title">Видео</h2>
     <p class="section__sub">Занятия на батутах, танцы, силовые тренировки.</p>
-    <div class="gallery gallery--carousel" id="gallery-grid">
-      <div class="gallery__item">
-        <video muted loop playsinline preload="metadata" poster="img/batut-1-poster.jpg">
-          <source src="img/batut-1.mp4" type="video/mp4">
-        </video>
+    <div class="gallery-wrap">
+      <button class="gallery-btn gallery-btn--prev" id="gallery-prev" aria-label="Предыдущее видео">←</button>
+      <div class="gallery gallery--carousel" id="gallery-grid">
+        <div class="gallery__item">
+          <video muted loop playsinline preload="metadata" poster="img/batut-1-poster.jpg">
+            <source src="img/batut-1.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="gallery__item">
+          <video muted loop playsinline preload="metadata" poster="img/dance-1-poster.jpg">
+            <source src="img/dance-1.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="gallery__item">
+          <video muted loop playsinline preload="metadata" poster="img/weights-1-poster.jpg">
+            <source src="img/weights-1.mp4" type="video/mp4">
+          </video>
+        </div>
       </div>
-      <div class="gallery__item">
-        <video muted loop playsinline preload="metadata" poster="img/dance-1-poster.jpg">
-          <source src="img/dance-1.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="gallery__item">
-        <video muted loop playsinline preload="metadata" poster="img/weights-1-poster.jpg">
-          <source src="img/weights-1.mp4" type="video/mp4">
-        </video>
-      </div>
+      <button class="gallery-btn gallery-btn--next" id="gallery-next" aria-label="Следующее видео">→</button>
     </div>
   </div>
 </section>

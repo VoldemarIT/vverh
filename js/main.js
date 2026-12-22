@@ -185,3 +185,32 @@ if (galleryVideos.length) {
 
   galleryVideos.forEach(v => videoObserver.observe(v));
 }
+// ============ КАРУСЕЛЬ ГАЛЕРЕИ (стрелки) ============
+const galleryTrack = document.getElementById('gallery-grid');
+const galleryPrev = document.getElementById('gallery-prev');
+const galleryNext = document.getElementById('gallery-next');
+
+if (galleryTrack && galleryPrev && galleryNext) {
+  const galleryStep = () => {
+    const first = galleryTrack.querySelector('.gallery__item');
+    const gap = 16;
+    return first ? first.offsetWidth + gap : 320;
+  };
+
+  galleryPrev.addEventListener('click', () => {
+    galleryTrack.scrollBy({ left: -galleryStep(), behavior: 'smooth' });
+  });
+  galleryNext.addEventListener('click', () => {
+    galleryTrack.scrollBy({ left: galleryStep(), behavior: 'smooth' });
+  });
+
+  const updateGalleryButtons = () => {
+    const max = galleryTrack.scrollWidth - galleryTrack.clientWidth;
+    galleryPrev.disabled = galleryTrack.scrollLeft <= 4;
+    galleryNext.disabled = galleryTrack.scrollLeft >= max - 4;
+  };
+
+  galleryTrack.addEventListener('scroll', updateGalleryButtons, { passive: true });
+  window.addEventListener('resize', updateGalleryButtons);
+  updateGalleryButtons();
+}

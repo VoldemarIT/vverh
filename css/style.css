@@ -733,3 +733,39 @@ h1 {
 .gallery__item:nth-child(3) video {
   object-position: center top;
 }
+/* ============ ГАЛЕРЕЯ: стрелки ============ */
+.gallery-wrap {
+  position: relative;
+  padding: 0 56px;
+}
+.gallery-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--text);
+  color: #fff;
+  border: 0;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  transition: background .2s, opacity .2s;
+}
+.gallery-btn:hover:not(:disabled) {
+  background: var(--accent);
+}
+.gallery-btn:disabled {
+  opacity: .25;
+  cursor: default;
+}
+.gallery-btn--prev { left: 0; }
+.gallery-btn--next { right: 0; }
+
+@media (max-width: 720px) {
+  .gallery-wrap { padding: 0 40px; }
+  .gallery-btn { width: 36px; height: 36px; font-size: 16px; }
+}
