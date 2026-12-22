@@ -185,32 +185,39 @@ if (galleryVideos.length) {
 
   galleryVideos.forEach(v => videoObserver.observe(v));
 }
-// ============ КАРУСЕЛЬ ГАЛЕРЕИ (стрелки) ============
-const galleryTrack = document.getElementById('gallery-grid');
-const galleryPrev = document.getElementById('gallery-prev');
-const galleryNext = document.getElementById('gallery-next');
+// ============ ТОЧКИ ДЛЯ КАРУСЕЛЕЙ ============
+function initDots(trackId, dotsId, gap = 16) {
+  const track = document.getElementById(trackId);
+  const dots  = document.getElementById(dotsId);
+  if (!track || !dots) return;
 
-if (galleryTrack && galleryPrev && galleryNext) {
-  const galleryStep = () => {
-    const first = galleryTrack.querySelector('.gallery__item');
-    const gap = 16;
-    return first ? first.offsetWidth + gap : 320;
+  const items = track.children;
+  if (!items.length) return;
+
+  Array.from(items).forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'dot';
+    dot.setAttribute('aria-label', 'Слайд ' + (i + 1));
+    dot.addEventListener('click', () => {
+      const item = items[i];
+      track.scrollTo({ left: item.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+    });
+    dots.appendChild(dot);
+  });
+
+  const dotEls = dots.querySelectorAll('.dot');
+  const update = () => {
+    const itemWidth = items[0].offsetWidth + gap;
+    const index = Math.round(track.scrollLeft / itemWidth);
+    const clamped = Math.max(0, Math.min(index, dotEls.length - 1));
+    dotEls.forEach((d, i) => d.classList.toggle('is-active', i === clamped));
   };
 
-  galleryPrev.addEventListener('click', () => {
-    galleryTrack.scrollBy({ left: -galleryStep(), behavior: 'smooth' });
-  });
-  galleryNext.addEventListener('click', () => {
-    galleryTrack.scrollBy({ left: galleryStep(), behavior: 'smooth' });
-  });
-
-  const updateGalleryButtons = () => {
-    const max = galleryTrack.scrollWidth - galleryTrack.clientWidth;
-    galleryPrev.disabled = galleryTrack.scrollLeft <= 4;
-    galleryNext.disabled = galleryTrack.scrollLeft >= max - 4;
-  };
-
-  galleryTrack.addEventListener('scroll', updateGalleryButtons, { passive: true });
-  window.addEventListener('resize', updateGalleryButtons);
-  updateGalleryButtons();
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 }
+
+initDots('gallery-grid', 'gallery-dots', 16);
+initDots('reviews-track', 'reviews-dots', 22);
+initDots('trainers-grid', 'trainers-dots', 16);
