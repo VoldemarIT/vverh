@@ -734,16 +734,19 @@ h1 {
 }
 /* ============ ГАЛЕРЕЯ: стрелки ============ */
 .gallery-wrap {
-  position: relative;
-  padding: 0 56px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-/* На десктопе стрелки не нужны — скрыты */
+.gallery--carousel {
+  flex: 1;
+  min-width: 0;
+}
+
 .gallery-btn {
+  flex-shrink: 0;
   display: none;
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -763,12 +766,9 @@ h1 {
   opacity: .25;
   cursor: default;
 }
-.gallery-btn--prev { left: 0; }
-.gallery-btn--next { right: 0; }
 
 /* На мобильном — показываем */
 @media (max-width: 720px) {
-  .gallery-wrap { padding: 0 40px; }
   .gallery-btn {
     display: grid;
   }
