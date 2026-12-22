@@ -489,7 +489,6 @@ h1 {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  padding-bottom: 8px;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -738,20 +737,22 @@ h1 {
   position: relative;
   padding: 0 56px;
 }
+
+/* На десктопе стрелки не нужны — скрыты */
 .gallery-btn {
+  display: none;
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: var(--text);
   color: #fff;
   border: 0;
-  font-size: 18px;
+  font-size: 16px;
   cursor: pointer;
   z-index: 2;
-  display: grid;
   place-items: center;
   transition: background .2s, opacity .2s;
 }
@@ -765,7 +766,10 @@ h1 {
 .gallery-btn--prev { left: 0; }
 .gallery-btn--next { right: 0; }
 
+/* На мобильном — показываем */
 @media (max-width: 720px) {
   .gallery-wrap { padding: 0 40px; }
-  .gallery-btn { width: 36px; height: 36px; font-size: 16px; }
+  .gallery-btn {
+    display: grid;
+  }
 }
