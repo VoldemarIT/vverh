@@ -820,3 +820,26 @@ h1 {
     scroll-snap-align: start;
   }
 }
+/* ============ ЦЕНЫ: карусель на мобилке ============ */
+.dots--prices { display: none; }
+
+@media (max-width: 720px) {
+  .dots--prices { display: flex; }
+
+  .prices-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    gap: 16px;
+    margin: 0 -16px;
+    padding: 0 16px 8px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .prices-grid::-webkit-scrollbar { display: none; }
+  .prices-grid .price {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+  }
+}

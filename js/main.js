@@ -221,3 +221,4 @@ function initDots(trackId, dotsId, gap = 16) {
 initDots('gallery-grid', 'gallery-dots', 16);
 initDots('reviews-track', 'reviews-dots', 22);
 initDots('trainers-grid', 'trainers-dots', 16);
+initDots('prices-grid', 'prices-dots', 16);
